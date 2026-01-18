@@ -18,8 +18,11 @@ function getJoke() {
         return response.json();
     })
     .then((data) => {
+        if (data.joke.length > 150) {
+            jokes.innerText = "What's the biggest joke of all? You!"
+        }
         jokes.innerText = data.joke;
-        setTimeout(() => {blockedRequest = false}, 200)
+        setTimeout(() => {blockedRequest = false}, 100)
     })
     .catch((error) => {
         jokes.innerText = `Something went wrong... Reload the page`;
